@@ -1,0 +1,264 @@
+[
+ {
+  "slug": "silver-star",
+  "brand": "Silver Star",
+  "name": "Super Stainless",
+  "origin": "Egypt",
+  "wcs_item": "911278",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "asco",
+  "brand": "ASCO",
+  "name": "Super Stainless",
+  "origin": "Egypt",
+  "wcs_item": "911708",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "rainbow",
+  "brand": "Lord",
+  "name": "Rainbow Plus Stainless",
+  "origin": "Egypt",
+  "wcs_item": "911451",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "treet-new-steel",
+  "brand": "Treet",
+  "name": "New Steel",
+  "origin": "Pakistan",
+  "wcs_item": "911441",
+  "pack_size": 10,
+  "packs": 1
+ },
+ {
+  "slug": "lord-super-chrome",
+  "brand": "Lord",
+  "name": "Super Chrome",
+  "origin": "Egypt",
+  "wcs_item": "910803",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "treet-dura-sharp",
+  "brand": "Treet",
+  "name": "Silver Edge Dura Sharp",
+  "origin": "Pakistan",
+  "wcs_item": "911464",
+  "pack_size": 10,
+  "packs": 1
+ },
+ {
+  "slug": "lord-cool",
+  "brand": "Lord",
+  "name": "Cool Super Stainless",
+  "origin": "Egypt",
+  "wcs_item": "911461",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "lord-classic",
+  "brand": "Lord",
+  "name": "Classic Stainless",
+  "origin": "Egypt",
+  "wcs_item": "911403",
+  "pack_size": 5,
+  "packs": 2
+ },
+ {
+  "slug": "dorco-prime",
+  "brand": "Dorco",
+  "name": "Prime Platinum (STP-301)",
+  "origin": "Vietnam",
+  "wcs_item": "911019",
+  "pack_size": 10,
+  "packs": 1
+ },
+ {
+  "slug": "trig",
+  "brand": "Trig",
+  "name": "Silver Edge Stainless",
+  "origin": "Pakistan",
+  "wcs_item": "911532",
+  "pack_size": 10,
+  "packs": 1
+ },
+ {
+  "slug": "astra-stainless",
+  "brand": "Astra",
+  "name": "Superior Stainless (blue)",
+  "origin": "Russia",
+  "wcs_item": "911072",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "bolzano",
+  "brand": "Bolzano",
+  "name": "Superinox",
+  "origin": "Germany",
+  "wcs_item": "911269",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "derby-extra",
+  "brand": "Derby",
+  "name": "Extra (green)",
+  "origin": "Turkey",
+  "wcs_item": "910901",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "merkur",
+  "brand": "Merkur",
+  "name": "Super Platinum",
+  "origin": "Germany",
+  "wcs_item": "910442",
+  "pack_size": 10,
+  "packs": 1
+ },
+ {
+  "slug": "shark-super-chrome",
+  "brand": "Shark",
+  "name": "Super Chrome",
+  "origin": "Egypt",
+  "wcs_item": "912838",
+  "pack_size": 5,
+  "packs": 2
+ },
+ {
+  "slug": "lord-extra",
+  "brand": "Lord",
+  "name": "Shave Extra Super Stainless",
+  "origin": "Egypt",
+  "wcs_item": "911541",
+  "pack_size": 10,
+  "packs": 1
+ },
+ {
+  "slug": "astra-platinum",
+  "brand": "Astra",
+  "name": "Superior Platinum (green)",
+  "origin": "Russia",
+  "wcs_item": "911006",
+  "pack_size": 5,
+  "packs": 2
+ },
+ {
+  "slug": "personna",
+  "brand": "Personna",
+  "name": "Platinum Chrome",
+  "origin": "Israel",
+  "wcs_item": "910799",
+  "pack_size": 10,
+  "packs": 2
+ },
+ {
+  "slug": "feather-yellow",
+  "brand": "Feather",
+  "name": "New Hi-Stainless Platinum (yellow)",
+  "origin": "Japan",
+  "wcs_item": "911012",
+  "pack_size": 10,
+  "packs": 2
+ },
+ {
+  "slug": "rk",
+  "brand": "RK",
+  "name": "Stainless",
+  "origin": "India",
+  "wcs_item": "911075",
+  "pack_size": 5,
+  "packs": 1,
+  "notes": "Henson's house blade. Origin reported as India by most sellers."
+ },
+ {
+  "slug": "derby-premium",
+  "brand": "Derby",
+  "name": "Premium (black)",
+  "origin": "Turkey",
+  "wcs_item": "911275",
+  "pack_size": 5,
+  "packs": 2
+ },
+ {
+  "slug": "wilkinson",
+  "brand": "Wilkinson Sword",
+  "name": "Classic",
+  "origin": "Germany",
+  "wcs_item": "911061",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "gillette-silver-blue",
+  "brand": "Gillette",
+  "name": "Silver Blue",
+  "origin": "Russia",
+  "wcs_item": "911009",
+  "pack_size": 5,
+  "packs": 2
+ },
+ {
+  "slug": "sharp",
+  "brand": "SHARP",
+  "name": "Stainless",
+  "origin": "Bangladesh",
+  "wcs_item": "911535",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "sputnik",
+  "brand": "Sputnik",
+  "name": "Stainless",
+  "origin": "Russia",
+  "wcs_item": "911529",
+  "pack_size": 5,
+  "packs": 2
+ },
+ {
+  "slug": "super-max",
+  "brand": "Super-Max",
+  "name": "Platinum (Vidyut)",
+  "origin": "India",
+  "wcs_item": "911714",
+  "pack_size": 5,
+  "packs": 2
+ },
+ {
+  "slug": "shark-super-stainless",
+  "brand": "Shark",
+  "name": "Super Stainless",
+  "origin": "Egypt",
+  "wcs_item": "910582",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "big-ben",
+  "brand": "Big Ben",
+  "name": "Super Stainless",
+  "origin": "Egypt",
+  "wcs_item": "911458",
+  "pack_size": 5,
+  "packs": 1
+ },
+ {
+  "slug": "feather-black",
+  "brand": "Feather",
+  "name": "Hi-Stainless Platinum (black)",
+  "origin": "Japan",
+  "wcs_item": "898694",
+  "pack_size": 5,
+  "packs": 1
+ }
+]

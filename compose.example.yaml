@@ -1,0 +1,38 @@
+# Keen with Docker. Copy to compose.yaml, adjust, then: docker compose up -d
+# No image build: the stock Python image runs deploy/entrypoint.sh, which builds a virtualenv under ./data
+# on first start (about a minute, needs internet) and applies database migrations on every start.
+services:
+  keen:
+    image: python:3.12-slim
+    command: ["/bin/sh", "/src/deploy/entrypoint.sh"]
+    working_dir: /src                 # so "docker compose exec keen … scripts/…" finds the scripts
+    restart: unless-stopped
+    environment:
+      KEEN_DATA: /data
+      KEEN_SRC: /src
+      PYTHONUNBUFFERED: "1"
+
+      KEEN_PUBLIC_HOST: localhost     # the host name you type in the browser; other names are refused
+
+      # --- Who can get in (see README.md). Nothing is open by default. -------------------------------
+      # A) The app's own sign-in page. After the first start, make a login:
+      #      docker compose exec keen /data/venv/bin/python scripts/manage_logins.py add yourname
+      KEEN_AUTH: password
+      # KEEN_SESSION_DAYS: "30"
+      # B) A public hostname behind Cloudflare Tunnel + Cloudflare Access.
+      # KEEN_AUTH: access
+      # KEEN_ACCESS_TEAM: yourteam          # from https://yourteam.cloudflareaccess.com
+      # KEEN_ACCESS_AUD: "<the Access application's audience tag>"
+      # KEEN_OWNERS: "you@example.com"      # optional; empty = the first person to sign in claims the app
+    ports:
+      - "127.0.0.1:8000:8000"         # loopback only; put HTTPS in front (Tailscale Serve, Caddy, a tunnel)
+    mem_limit: 384m
+    volumes:
+      - ./:/src:ro
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "/data/venv/bin/python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5).status == 200 else 1)"]
+      interval: 60s
+      timeout: 10s
+      start_period: 180s
+      retries: 3

@@ -1,0 +1,5 @@
+fastapi==0.141.1
+starlette==1.11.2     # pinned on purpose: the sign-in gate relies on its handling of odd Host headers and paths
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+PyJWT[crypto]==2.15.1
