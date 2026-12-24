@@ -301,6 +301,52 @@ def test_a_slow_key_download_holds_nobody_up(client, monkeypatch):
     assert out == [401]
 
 
+def test_just_started_with_no_keys_yet(client, monkeypatch):
+    """No signing keys at all (the app has just started): requests wait for the download under way instead of
+    being refused, and one failed download does not shut the app for half a minute."""
+    import threading
+    good = auth._JWKS["keys"]
+    db.set_setting(db.conn(), "owners", ["owner@example.com"])
+
+    class Answer:
+        def json(self):
+            return {"keys": good}
+
+    def slow(*a, **kw):
+        time.sleep(0.5)
+        return Answer()
+    monkeypatch.setattr(auth, "_JWKS", {"keys": None, "fetched": 0.0, "failed": 0.0, "fetching": False})
+    monkeypatch.setattr(auth.httpx, "get", slow)
+    out = []
+    threads = [threading.Thread(target=lambda: out.append(client.get("/api/state", headers={"Cf-Access-Jwt-Assertion": token()}).status_code)) for _ in range(4)]
+    for t in threads:
+        t.start(); time.sleep(0.05)
+    [t.join() for t in threads]
+    assert out == [200] * 4
+    # the first download fails (the network was not up yet); a few seconds later the next request tries again
+    calls = []
+
+    def down(*a, **kw):
+        calls.append(1)
+        raise auth.httpx.ConnectError("no route")
+    monkeypatch.setattr(auth, "_JWKS", {"keys": None, "fetched": 0.0, "failed": 0.0, "fetching": False})
+    monkeypatch.setattr(auth.httpx, "get", down)
+    for _ in range(3):
+        assert client.get("/api/state", headers={"Cf-Access-Jwt-Assertion": token()}).status_code == 503
+    assert len(calls) == 1                                              # not hammered meanwhile
+    auth._JWKS["failed"] = time.time() - auth._JWKS_BACKOFF_EMPTY - 1
+    monkeypatch.setattr(auth.httpx, "get", lambda *a, **kw: Answer())
+    assert client.get("/api/state", headers={"Cf-Access-Jwt-Assertion": token()}).status_code == 200
+    # with keys in hand a failed refresh still backs off for the full time, and nobody waits or is refused
+    calls.clear()
+    monkeypatch.setattr(auth.httpx, "get", down)
+    auth._JWKS["fetched"] = time.time() - auth._JWKS_TTL - 5
+    for _ in range(3):
+        assert client.get("/api/state", headers={"Cf-Access-Jwt-Assertion": token()}).status_code == 200
+    auth._JWKS["failed"] = time.time() - auth._JWKS_BACKOFF_EMPTY - 1   # three seconds on: too soon with keys in hand
+    assert client.get("/api/state", headers={"Cf-Access-Jwt-Assertion": token()}).status_code == 200 and len(calls) == 1
+
+
 def test_gate_ignores_host_header_and_odd_paths(client):
     """Only the exact routed path /healthz skips the gate. A Host header that rewrites request.url, or a path
     that merely contains /healthz, must not. Addresses with encoded separators or dot segments are refused

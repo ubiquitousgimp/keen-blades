@@ -362,6 +362,25 @@ def test_deleting_the_key_file_signs_everyone_out_at_once(client):
     assert sign_in(client).status_code == 303 and client.get("/api/me").status_code == 200
 
 
+def test_the_key_is_made_on_a_disk_without_hard_links(client, monkeypatch):
+    """FAT, exFAT and some network shares refuse os.link(). The key must still be made there."""
+    import errno
+    logins.set_password(db.conn(), "alex", PW)
+    key = config.DATA_DIR / "session.key"
+    if key.exists(): key.unlink()
+
+    def no_links(a, b):
+        raise OSError(errno.EPERM, "Operation not permitted")
+    monkeypatch.setattr(logins.os, "link", no_links)
+    assert sign_in(client).status_code == 303 and client.get("/api/me").status_code == 200
+    assert len(key.read_bytes()) == 32 and (key.stat().st_mode & 0o777) == 0o600
+    assert not [p for p in config.DATA_DIR.iterdir() if p.name.startswith(".session.key")]
+    # and a second process that lost the race for the name uses the key that is there
+    held = key.read_bytes()
+    logins._KEY.update(key=None, stamp=None)
+    assert client.get("/api/me").status_code == 200 and key.read_bytes() == held
+
+
 def test_a_database_error_does_not_use_up_the_sign_in_slots(client, monkeypatch):
     from fastapi.testclient import TestClient
     from app.main import app

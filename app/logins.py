@@ -223,6 +223,13 @@ def _key() -> bytes:
                         os.link(tmp, path)
                     except FileExistsError:
                         pass
+                    except OSError:
+                        # A disk with no hard links (FAT, exFAT, some network shares): claim the name itself.
+                        try:
+                            with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
+                                f.write(tmp.read_bytes())
+                        except FileExistsError:
+                            pass
                 finally:
                     os.unlink(tmp)
             key = path.read_bytes()
